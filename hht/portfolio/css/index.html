@@ -10,16 +10,67 @@
   <body>
     <header class="site-header">
       <nav class="nav" aria-label="ページ内ナビゲーション">
+        <a class="brand" href="#top">HIROTO <span>PORTFOLIO</span></a>
         <a href="#about">自己紹介</a>
         <a href="#skills">できること</a>
         <a href="#works">制作実績</a>
         <a href="#future">これから</a>
       </nav>
-      <div class="hero">
-        <p class="eyebrow">PORTFOLIO</p>
-        <h1>篠田 大翔</h1>
-        <p class="hero-copy">ドローン操縦の仕事を目指して、専門知識と操作技術を学んでいます。</p>
-        <a class="button" href="#works">制作実績を見る</a>
+      <div class="hero" id="top">
+        <div class="hero-content">
+          <p class="eyebrow"><span></span> FLIGHT × CREATIVITY</p>
+          <h1>篠田 <span>大翔</span></h1>
+          <p class="hero-copy">空を飛ぶ夢を、ひとつずつ現実に。<br>ドローン操縦の仕事を目指して、専門知識と操作技術を学んでいます。</p>
+          <a class="button" href="#about">プロフィールを見る <span aria-hidden="true">↘</span></a>
+          <p class="hero-caption">DRONE PILOT IN THE MAKING</p>
+        </div>
+        <figure class="hero-scene">
+          <img src="../../assets/cat-drone-pilot.png" alt="緑の草原でドローンのコントローラーを持つ猫の顔をした人物">
+          <div class="scene-shade" aria-hidden="true"></div>
+          <a class="secret-link" href="secret-room.html" aria-label="隠し部屋を開く"></a>
+          <span class="scene-sparkle sparkle-one" aria-hidden="true"></span>
+          <span class="scene-sparkle sparkle-two" aria-hidden="true"></span>
+          <span class="scene-sparkle sparkle-three" aria-hidden="true"></span>
+          <span class="scene-sparkle sparkle-four" aria-hidden="true"></span>
+          <svg class="hero-drone" viewBox="0 0 260 150" role="img" aria-label="空を横切るドローンのアニメーション">
+            <defs>
+              <linearGradient id="drone-shell" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#fff7df"/>
+                <stop offset=".55" stop-color="#c5a96a"/>
+                <stop offset="1" stop-color="#705b36"/>
+              </linearGradient>
+              <filter id="drone-shadow" x="-.5" y="-.5" width="2" height="2">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+                <feOffset dy="5"/>
+                <feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+                <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <g class="drone-model" filter="url(#drone-shadow)">
+              <path d="M126 72 57 42M134 72l69-30M126 80 65 108M134 80l61 28" fill="none" stroke="#273d4c" stroke-width="8" stroke-linecap="round"/>
+              <path d="M101 68Q130 48 159 68L151 91Q130 102 109 91Z" fill="url(#drone-shell)" stroke="#213746" stroke-width="3"/>
+              <path d="M120 91v16m20-16v16" stroke="#273d4c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="130" cy="82" r="7" fill="#77d8ed" stroke="#f8f3e5" stroke-width="3"/>
+              <g class="drone-rotor">
+                <ellipse cx="57" cy="42" rx="33" ry="5" fill="#1d3443" opacity=".8"/>
+                <circle cx="57" cy="42" r="5" fill="#d9c181"/>
+              </g>
+              <g class="drone-rotor rotor-delay">
+                <ellipse cx="203" cy="42" rx="33" ry="5" fill="#1d3443" opacity=".8"/>
+                <circle cx="203" cy="42" r="5" fill="#d9c181"/>
+              </g>
+              <g class="drone-rotor rotor-delay">
+                <ellipse cx="65" cy="108" rx="33" ry="5" fill="#1d3443" opacity=".8"/>
+                <circle cx="65" cy="108" r="5" fill="#d9c181"/>
+              </g>
+              <g class="drone-rotor">
+                <ellipse cx="195" cy="108" rx="33" ry="5" fill="#1d3443" opacity=".8"/>
+                <circle cx="195" cy="108" r="5" fill="#d9c181"/>
+              </g>
+            </g>
+          </svg>
+          <figcaption><span>01</span> THE SKY IS YOURS</figcaption>
+        </figure>
       </div>
     </header>
 
@@ -51,9 +102,6 @@
               <dd>ドローン操縦の仕事</dd>
             </div>
           </dl>
-          <figure class="profile-photo">
-            <img src="../../assets/IMG_1029.jpg" alt="篠田大翔さんの写真">
-          </figure>
         </div>
       </section>
 
@@ -104,48 +152,6 @@
             </dl>
           </div>
         </article>
-      </section>
-
-      <section id="drone-flight" class="section flight-section">
-        <p class="section-number">ドローン操縦</p>
-        <h2>空を飛ぶ練習シーン</h2>
-        <div class="flight-stage" aria-label="猫がドローンを操縦するアニメーション">
-          <div class="flight-sky">
-            <div class="sun-glow"></div>
-            <div class="cloud cloud-one"></div>
-            <div class="cloud cloud-two"></div>
-            <div class="mountain mountain-back"></div>
-            <div class="mountain mountain-front"></div>
-          </div>
-
-          <figure class="pilot" aria-label="猫の顔をした人物がドローンを操縦している場面">
-            <div class="pilot-torso" aria-hidden="true"></div>
-            <div class="pilot-neck" aria-hidden="true"></div>
-            <div class="pilot-head" aria-hidden="true">
-              <img src="../../assets/IMG_1029.jpg" alt="">
-              <span class="cat-ear cat-ear-left"></span>
-              <span class="cat-ear cat-ear-right"></span>
-            </div>
-            <div class="pilot-arm pilot-arm-left" aria-hidden="true"></div>
-            <div class="pilot-arm pilot-arm-right" aria-hidden="true"></div>
-            <div class="pilot-controller" aria-hidden="true">
-              <span class="controller-stick controller-stick-left"></span>
-              <span class="controller-stick controller-stick-right"></span>
-            </div>
-            <figcaption>操縦中</figcaption>
-          </figure>
-
-          <div class="drone" aria-hidden="true">
-            <span class="arm arm-left"></span>
-            <span class="arm arm-right"></span>
-            <span class="rotor rotor-left"><span></span></span>
-            <span class="rotor rotor-right"><span></span></span>
-            <span class="drone-body"></span>
-            <span class="camera"></span>
-          </div>
-
-          <div class="ground-fog"></div>
-        </div>
       </section>
 
       <section class="section values">
