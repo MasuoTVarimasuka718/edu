@@ -16,6 +16,14 @@ const memoryMatchesDisplay = document.querySelector("#memory-matches");
 const memoryTimeDisplay = document.querySelector("#memory-time");
 const memoryStatus = document.querySelector("#memory-status");
 const restartMemoryButton = document.querySelector("#restart-memory");
+const gachaSingleButton = document.querySelector("#gacha-single");
+const gachaTenButton = document.querySelector("#gacha-ten");
+const gachaUniqueCount = document.querySelector("#gacha-unique-count");
+const gachaPullCountDisplay = document.querySelector("#gacha-pull-count");
+const gachaDuplicateCountDisplay = document.querySelector("#gacha-duplicate-count");
+const gachaStatus = document.querySelector("#gacha-status");
+const gachaResultsGrid = document.querySelector("#gacha-results");
+const gachaCollectionGrid = document.querySelector("#gacha-collection");
 const memoryPhotos = [
   { id: "portrait", name: "ポートレート", src: "../../assets/hidden-room/portrait-studio.webp" },
   { id: "sunset", name: "夕焼けスナップ", src: "../../assets/hidden-room/sunset-pair.webp" },
@@ -23,6 +31,69 @@ const memoryPhotos = [
   { id: "costume", name: "むらさき衣装", src: "../../assets/hidden-room/purple-costume.webp", className: "memory-card--costume" },
   { id: "jersey", name: "ユニフォーム", src: "../../assets/hidden-room/jersey-photo.webp" },
   { id: "bottle", name: "ボトルチャレンジ", src: "../../assets/hidden-room/bottle-challenge.webp" },
+  { id: "face", name: "顔アップ", src: "../../assets/hidden-room/face-closeup.webp", className: "memory-card--portrait" },
+  { id: "blue", name: "青い背景でグッドサイン", src: "../../assets/hidden-room/blue-thumbs.webp" },
+  { id: "robot", name: "ロボットTシャツ", src: "../../assets/hidden-room/robot-shirt.webp", className: "memory-card--portrait" },
+  { id: "camera", name: "カメラ撮影中", src: "../../assets/hidden-room/table-camera.webp" },
+  { id: "thumbnail", name: "動画サムネイル", src: "../../assets/hidden-room/video-thumbnail.webp" },
+  { id: "blue-video", name: "青い背景のサムネイル", src: "../../assets/hidden-room/blue-thumbs-video.webp" },
+  { id: "greeting", name: "テーブルでこんにちは", src: "../../assets/hidden-room/greeting-video.webp" },
+  { id: "veil", name: "ヴェイルフェイス", src: "../../assets/hidden-room/veil-face.webp" },
+  { id: "reaction", name: "全力リアクション", src: "../../assets/hidden-room/funny-face.webp" },
+  { id: "masuo", name: "マスオのポートレート", src: "../../assets/hidden-room/masuo-portrait.webp", className: "memory-card--portrait" },
+];
+const gachaImages = [
+  { id: "gacha-001", src: "../../assets/hidden-room/gacha-001.webp" },
+  { id: "gacha-002", src: "../../assets/hidden-room/gacha-002.webp" },
+  { id: "gacha-003", src: "../../assets/hidden-room/gacha-003.webp" },
+  { id: "gacha-004", src: "../../assets/hidden-room/gacha-004.webp" },
+  { id: "gacha-005", src: "../../assets/hidden-room/gacha-005.webp" },
+  { id: "gacha-006", src: "../../assets/hidden-room/gacha-006.webp" },
+  { id: "gacha-007", src: "../../assets/hidden-room/gacha-007.webp" },
+  { id: "gacha-008", src: "../../assets/hidden-room/gacha-008.webp" },
+  { id: "gacha-009", src: "../../assets/hidden-room/gacha-009.webp" },
+  { id: "gacha-010", src: "../../assets/hidden-room/gacha-010.webp" },
+  { id: "gacha-011", src: "../../assets/hidden-room/gacha-011.webp" },
+  { id: "gacha-012", src: "../../assets/hidden-room/gacha-012.webp" },
+  { id: "gacha-013", src: "../../assets/hidden-room/gacha-013.webp" },
+  { id: "gacha-014", src: "../../assets/hidden-room/gacha-014.webp" },
+  { id: "gacha-015", src: "../../assets/hidden-room/gacha-015.webp" },
+  { id: "gacha-016", src: "../../assets/hidden-room/gacha-016.webp" },
+  { id: "gacha-017", src: "../../assets/hidden-room/gacha-017.webp" },
+  { id: "gacha-018", src: "../../assets/hidden-room/gacha-018.webp" },
+  { id: "gacha-019", src: "../../assets/hidden-room/gacha-019.webp" },
+  { id: "gacha-020", src: "../../assets/hidden-room/gacha-020.webp" },
+  { id: "gacha-021", src: "../../assets/hidden-room/gacha-021.webp" },
+  { id: "gacha-022", src: "../../assets/hidden-room/gacha-022.webp" },
+  { id: "gacha-023", src: "../../assets/hidden-room/gacha-023.webp" },
+  { id: "gacha-024", src: "../../assets/hidden-room/gacha-024.webp" },
+  { id: "gacha-025", src: "../../assets/hidden-room/gacha-025.webp" },
+  { id: "gacha-026", src: "../../assets/hidden-room/gacha-026.webp" },
+  { id: "gacha-027", src: "../../assets/hidden-room/gacha-027.webp" },
+  { id: "gacha-028", src: "../../assets/hidden-room/gacha-028.webp" },
+  { id: "gacha-029", src: "../../assets/hidden-room/gacha-029.webp" },
+  { id: "gacha-030", src: "../../assets/hidden-room/gacha-030.webp" },
+  { id: "gacha-031", src: "../../assets/hidden-room/gacha-031.webp" },
+  { id: "gacha-032", src: "../../assets/hidden-room/gacha-032.webp" },
+  { id: "gacha-033", src: "../../assets/hidden-room/gacha-033.webp" },
+  { id: "gacha-034", src: "../../assets/hidden-room/gacha-034.webp" },
+  { id: "gacha-035", src: "../../assets/hidden-room/gacha-035.webp" },
+  { id: "gacha-036", src: "../../assets/hidden-room/gacha-036.webp" },
+  { id: "gacha-037", src: "../../assets/hidden-room/gacha-037.webp" },
+  { id: "gacha-038", src: "../../assets/hidden-room/gacha-038.webp" },
+  { id: "gacha-039", src: "../../assets/hidden-room/gacha-039.webp" },
+  { id: "gacha-040", src: "../../assets/hidden-room/gacha-040.webp" },
+  { id: "gacha-041", src: "../../assets/hidden-room/gacha-041.webp" },
+  { id: "gacha-042", src: "../../assets/hidden-room/gacha-042.webp" },
+  { id: "gacha-043", src: "../../assets/hidden-room/gacha-043.webp" },
+  { id: "gacha-044", src: "../../assets/hidden-room/gacha-044.webp" },
+  { id: "gacha-045", src: "../../assets/hidden-room/gacha-045.webp" },
+  { id: "gacha-046", src: "../../assets/hidden-room/gacha-046.webp" },
+  { id: "gacha-047", src: "../../assets/hidden-room/gacha-047.webp" },
+  { id: "gacha-048", src: "../../assets/hidden-room/gacha-048.webp" },
+  { id: "gacha-049", src: "../../assets/hidden-room/gacha-049.webp" },
+  { id: "gacha-050", src: "../../assets/hidden-room/gacha-050.webp" },
+  { id: "gacha-051", src: "../../assets/hidden-room/gacha-051.webp" },
 ];
 const moveOrder = [4, 0, 2, 6, 8, 1, 3, 5, 7];
 const winningLines = [
@@ -52,6 +123,9 @@ let memoryStartedAt = null;
 let memoryIntervalId;
 let memoryFlipTimeoutId;
 let memoryFlippedCards = [];
+const gachaCollection = new Map();
+let gachaTotalPulls = 0;
+let gachaDuplicates = 0;
 
 function showGame(gameName) {
   gameTabs.forEach((tab) => {
@@ -123,6 +197,7 @@ function revealMemoryCard(card, photo, cardNumber) {
     updateMemoryStats();
 
     if (memoryMatchedPairs === memoryPhotos.length) {
+      updateMemoryTime();
       window.clearInterval(memoryIntervalId);
       memoryStatus.textContent = `全ペア発見！${memoryTimeDisplay.textContent}でクリア！`;
       return;
@@ -193,6 +268,122 @@ function resetMemoryGame() {
     card.addEventListener("click", () => revealMemoryCard(card, photo, cardNumber));
     memoryGrid.append(card);
   });
+}
+
+const gachaRarityRank = { R: 1, SR: 2, SSR: 3 };
+
+function updateGachaStats() {
+  gachaUniqueCount.textContent = `${gachaCollection.size} / ${gachaImages.length}`;
+  gachaPullCountDisplay.textContent = String(gachaTotalPulls);
+  gachaDuplicateCountDisplay.textContent = String(gachaDuplicates);
+}
+
+function rollGachaRarity() {
+  const roll = Math.random() * 100;
+  if (roll < 60) {
+    return "R";
+  }
+  if (roll < 92) {
+    return "SR";
+  }
+  return "SSR";
+}
+
+function createGachaCard(photo, rarity, note, isCollectionCard = false) {
+  const card = document.createElement("article");
+  card.className = `gacha-card gacha-card--${rarity.toLowerCase()}${isCollectionCard ? " gacha-card--collection-item" : ""}`;
+
+  const image = document.createElement("img");
+  image.src = photo.src;
+  image.alt = `写真コレクション ${photo.id.slice(-3)}`;
+  image.loading = "lazy";
+  image.decoding = "async";
+
+  const details = document.createElement("div");
+  details.className = "gacha-card-details";
+  const rarityLabel = document.createElement("span");
+  rarityLabel.className = "gacha-rarity";
+  rarityLabel.textContent = rarity;
+  const name = document.createElement("strong");
+  name.className = "gacha-card-name";
+  name.textContent = `NO. ${photo.id.slice(-3)}`;
+  const cardNote = document.createElement("span");
+  cardNote.className = "gacha-card-note";
+  cardNote.textContent = note;
+  details.append(rarityLabel, name, cardNote);
+  card.append(image, details);
+  return card;
+}
+
+function renderGachaCollection() {
+  if (gachaCollection.size === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "gacha-empty";
+    emptyMessage.textContent = "写真を引くと、ここにコレクションが増えていきます。";
+    gachaCollectionGrid.replaceChildren(emptyMessage);
+    return;
+  }
+
+  const collectionCards = Array.from(gachaCollection.values()).reverse().map((item) =>
+    createGachaCard(item.photo, item.rarity, `所持 ${item.count}枚`, true)
+  );
+  gachaCollectionGrid.replaceChildren(...collectionCards);
+}
+
+function drawGacha(count) {
+  const results = [];
+
+  for (let index = 0; index < count; index += 1) {
+    const guaranteedSlot = count === 10
+      && index === count - 1
+      && !results.some((result) => gachaRarityRank[result.rarity] >= gachaRarityRank.SR);
+    const photo = gachaImages[Math.floor(Math.random() * gachaImages.length)];
+    let rarity = rollGachaRarity();
+    if (guaranteedSlot && rarity === "R") {
+      rarity = "SR";
+    }
+
+    const existingItem = gachaCollection.get(photo.id);
+    const itemCount = existingItem ? existingItem.count + 1 : 1;
+    if (existingItem) {
+      existingItem.count = itemCount;
+      gachaDuplicates += 1;
+      if (gachaRarityRank[rarity] > gachaRarityRank[existingItem.rarity]) {
+        existingItem.rarity = rarity;
+      }
+    } else {
+      gachaCollection.set(photo.id, { photo, count: itemCount, rarity });
+    }
+
+    results.push({
+      photo,
+      rarity,
+      isDuplicate: Boolean(existingItem),
+      itemCount,
+      guaranteedSlot,
+    });
+  }
+
+  gachaTotalPulls += count;
+  gachaResultsGrid.replaceChildren(
+    ...results.map((result) => createGachaCard(
+      result.photo,
+      result.rarity,
+      result.isDuplicate ? `かぶり · 所持 ${result.itemCount}枚` : "NEW!",
+    ))
+  );
+  renderGachaCollection();
+  updateGachaStats();
+
+  if (count === 10) {
+    const rareCount = results.filter((result) => gachaRarityRank[result.rarity] >= gachaRarityRank.SR).length;
+    const guaranteeMessage = results[9].guaranteedSlot ? "（10回目のSR以上保証！）" : "";
+    gachaStatus.textContent = `10連完了！SR以上 ${rareCount}枚。${guaranteeMessage}`;
+    return;
+  }
+
+  const result = results[0];
+  gachaStatus.textContent = `${result.rarity}を獲得！${result.isDuplicate ? `この写真は所持 ${result.itemCount}枚目です。` : "コレクションに追加しました。"}`;
 }
 
 function getWinningLine() {
@@ -346,6 +537,9 @@ cells.forEach((cell, index) => {
 restartButton.addEventListener("click", restartGame);
 restartMemoryButton.addEventListener("click", resetMemoryGame);
 resetMemoryGame();
+
+gachaSingleButton.addEventListener("click", () => drawGacha(1));
+gachaTenButton.addEventListener("click", () => drawGacha(10));
 
 gameTabs.forEach((tab) => {
   tab.addEventListener("click", () => showGame(tab.dataset.gameTab));
