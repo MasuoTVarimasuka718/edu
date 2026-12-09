@@ -24,6 +24,10 @@ const gachaDuplicateCountDisplay = document.querySelector("#gacha-duplicate-coun
 const gachaStatus = document.querySelector("#gacha-status");
 const gachaResultsGrid = document.querySelector("#gacha-results");
 const gachaCollectionGrid = document.querySelector("#gacha-collection");
+const photoDialog = document.querySelector("#photo-dialog");
+const photoDialogImage = document.querySelector("#photo-dialog-image");
+const photoDialogCaption = document.querySelector("#photo-dialog-caption");
+const photoDialogCloseButton = document.querySelector("#photo-dialog-close");
 const memoryPhotos = [
   { id: "portrait", name: "ポートレート", src: "../../assets/hidden-room/portrait-studio.webp" },
   { id: "sunset", name: "夕焼けスナップ", src: "../../assets/hidden-room/sunset-pair.webp" },
@@ -127,6 +131,37 @@ const gachaCollection = new Map();
 let gachaTotalPulls = 0;
 let gachaDuplicates = 0;
 
+function showPhotoZoom(src, alt) {
+  photoDialogImage.src = src;
+  photoDialogImage.alt = alt;
+  photoDialogCaption.textContent = alt;
+  photoDialog.showModal();
+  photoDialogCloseButton.focus();
+}
+
+function makeImageZoomable(image) {
+  const description = image.alt || "写真";
+  image.classList.add("zoomable-photo");
+  image.setAttribute("role", "button");
+  image.tabIndex = 0;
+  image.setAttribute("aria-label", `拡大して見る：${description}`);
+  image.addEventListener("click", () => showPhotoZoom(image.currentSrc || image.src, description));
+  image.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      showPhotoZoom(image.currentSrc || image.src, description);
+    }
+  });
+}
+
+document.querySelectorAll(".room-feature-photo img, .gallery-photo img").forEach(makeImageZoomable);
+photoDialogCloseButton.addEventListener("click", () => photoDialog.close());
+photoDialog.addEventListener("click", (event) => {
+  if (event.target === photoDialog) {
+    photoDialog.close();
+  }
+});
+
 function showGame(gameName) {
   gameTabs.forEach((tab) => {
     const isSelected = tab.dataset.gameTab === gameName;
@@ -165,7 +200,11 @@ function startMemoryTimer() {
 }
 
 function revealMemoryCard(card, photo, cardNumber) {
-  if (card.disabled || card.classList.contains("is-revealed") || memoryFlippedCards.length === 2) {
+  if (card.classList.contains("is-revealed") || card.classList.contains("is-matched")) {
+    showPhotoZoom(photo.src, photo.name);
+    return;
+  }
+  if (card.disabled || memoryFlippedCards.length === 2) {
     return;
   }
 
@@ -298,6 +337,7 @@ function createGachaCard(photo, rarity, note, isCollectionCard = false) {
   image.alt = `写真コレクション ${photo.id.slice(-3)}`;
   image.loading = "lazy";
   image.decoding = "async";
+  makeImageZoomable(image);
 
   const details = document.createElement("div");
   details.className = "gacha-card-details";
