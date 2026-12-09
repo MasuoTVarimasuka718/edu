@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="隠し部屋のさらに奥にある、ロキシーの名前を楽しむ部屋です。">
+    <title>ロキシー教の部屋 | 隠し部屋</title>
+    <link rel="stylesheet" href="roxy-room.css">
+    <script src="roxy-room.js" defer></script>
+  </head>
+  <body class="roxy-page">
+    <main class="roxy-shell">
+      <a class="roxy-back" href="secret-room.html">← 〇×ゲームの部屋へ戻る</a>
+
+      <section class="roxy-panel" aria-labelledby="roxy-title">
+        <p class="roxy-eyebrow">THE SECRET ROOM BEHIND THE SECRET ROOM</p>
+        <h1 id="roxy-title">ロキシー教の部屋</h1>
+        <p class="roxy-message">ようこそ、隠し部屋のさらに奥へ。</p>
+        <p class="roxy-count">ロキシーロキシー <span>× 100,000</span></p>
+        <label class="chant-label" for="roxy-chant">ロキシーロキシーを10万回並べたテキスト</label>
+        <textarea id="roxy-chant" class="chant-text" readonly spellcheck="false" aria-describedby="chant-help"></textarea>
+        <div class="chant-pagination">
+          <button id="previous-page" class="page-button" type="button">← 前のページ</button>
+          <p id="page-status" class="page-status" role="status" aria-live="polite">1 / 100ページ</p>
+          <button id="next-page" class="page-button" type="button">次のページ →</button>
+        </div>
+        <p id="chant-help" class="chant-help">1ページに1,000回ずつ、全100ページに分けて表示します。</p>
+      </section>
+
+      <p class="roxy-signature">A TINY FAN ROOM <span>✦</span> 100,000 TIMES</p>
+    </main>
+  </body>
+</html>
